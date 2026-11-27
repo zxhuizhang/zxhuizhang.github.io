@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/css/academia.css">
   <link rel="stylesheet" href="/css/site-refresh.css">
 <meta name="generator" content="Hexo 6.3.0"></head>
-<body>
+<body class="section-cases">
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-brand" href="/">
@@ -57,6 +57,7 @@
         <a href="/zh/highlights/">速报</a>
         <a href="/zh/links/">链接</a>
         <a href="/zh/cases/">案例分析</a>
+        <a href="/zh/tutorials/">参考教程</a>
       </nav>
       <nav class="language-switcher" aria-label="Language switcher">
         
@@ -100,6 +101,7 @@
       
       
       案例分析
+      
     </h1>
     <p>从分子设计到实验验证</p>
   </section>
@@ -139,7 +141,8 @@
   <div class="md-case-evidence"><div><h3>核心分析</h3><ul><li>H-bond occupancy / lifetime</li><li>RMSD / RMSF</li><li>Interface SASA / water bridges</li><li>PMF / mutation sensitivity</li></ul></div><div><h3>验证与边界</h3><p>氢键占有率不等于结合自由能。MM/PBSA 只作辅助估计；关键残基结论需突变和亲和力实验验证。</p></div></div>
   <details class="md-case-parameters"><summary>建议起始参数与采样</summary><ul><li>CHARMM36m + 兼容 TIP3P；310 K、1 bar、150 mM NaCl、2 fs；溶液体系各向同性压力耦合。</li><li>初始 3 × 200 ns；依据收敛性延长至 3 × 500 ns 或更多。</li><li>氢键初始判据：供体–受体 ≤ 0.35 nm，D–H···A ≥ 150°；报告所用软件角度定义。</li></ul></details>
   
-  <div class="md-case-refs"><h3>代表性文献（非本人论文）</h3><p><span>2021</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8250114/" target="_blank" rel="noopener">All-Atom Simulations and Free-Energy Calculations of Antibodies Bound to the Spike Protein of SARS-CoV-2: The Binding Strength and Multivalent Hydrogen-Bond Interactions</a></p></div>
+  <div class="md-case-refs"><h3>参考文献</h3><p><span>2021</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8250114/" target="_blank" rel="noopener">All-Atom Simulations and Free-Energy Calculations of Antibodies Bound to the Spike Protein of SARS-CoV-2: The Binding Strength and Multivalent Hydrogen-Bond Interactions</a></p></div>
+  <div class="md-personal-work"><h3>本人相关工作</h3><p>准备中。相关研究结果与数据将在核实后补充。</p></div>
 </section>
 
 <section class="md-case-study" id="md-lnp" aria-labelledby="md-lnp-title">
@@ -154,7 +157,8 @@
   <div class="md-case-evidence"><div><h3>核心分析</h3><ul><li>Lipid flip-flop / RNA contacts</li><li>Membrane thickness / order</li><li>Water penetration / pore radius</li><li>Curvature / fusion barrier</li></ul></div><div><h3>验证与边界</h3><p>脂质体不等同于 mRNA-LNP。观察脂质混合或膜孔不足以证明有效 RNA 释放，更不等于体内递送效率；需要包封、释放和表达读出。</p></div></div>
   <details class="md-case-parameters"><summary>建议起始参数与采样</summary><ul><li>经验证的 Martini 3 兼容拓扑；310 K、1 bar、150 mM；时间步长 10–20 fs，须先检验稳定性。</li><li>平面膜使用半各向同性压力耦合；初始 3 × 1 μs，按问题与收敛性延长。</li><li>pH 7.4 / 6.5 / 5.5 应通过有依据的质子化状态建模，不能直接修改单一 GROMACS pH 参数。</li></ul></details>
   <video class="md-case-video" controls playsinline preload="none" poster="/images/liposome-schematic.jpg" aria-label="原创脂质体几何动画，仅用于颗粒形态示意；不是 mRNA-LNP 内部结构或内体逃逸轨迹。"><source src="/videos/liposome-schematic.mp4" type="video/mp4"></video>
-  <div class="md-case-refs"><h3>代表性文献（非本人论文）</h3><p><span>2025</span> <a href="https://doi.org/10.3390/ijms262411960" target="_blank" rel="noopener">Coarse-Grained Molecular Dynamics Simulations of Lipid Nanodroplets and Endosomal Membranes: Focusing on the Fusion Mechanisms</a></p></div>
+  <div class="md-case-refs"><h3>参考文献</h3><p><span>2025</span> <a href="https://doi.org/10.3390/ijms262411960" target="_blank" rel="noopener">Coarse-Grained Molecular Dynamics Simulations of Lipid Nanodroplets and Endosomal Membranes: Focusing on the Fusion Mechanisms</a></p></div>
+  <div class="md-personal-work"><h3>本人相关工作</h3><p>准备中。相关研究结果与数据将在核实后补充。</p></div>
 </section>
 
 <section class="md-case-study" id="md-protac" aria-labelledby="md-protac-title">
@@ -169,7 +173,8 @@
   <div class="md-case-evidence"><div><h3>核心分析</h3><ul><li>IMHB / radius of gyration</li><li>Dynamic 3D PSA / polar SASA</li><li>PMF + local D(z)</li><li>ISDM permeability estimate</li></ul></div><div><h3>验证与边界</h3><p>一维膜法向 PMF 可能遗漏折叠与取向慢变量。ISDM 还需要局部扩散系数；不能把对接分数、logP 或单一 PMF 峰值当作实测细胞通透率。</p></div></div>
   <details class="md-case-parameters"><summary>建议起始参数与采样</summary><ul><li>CHARMM36 脂质 + 经检查的 CGenFF 小分子参数；POPC 起步，后续加入胆固醇。</li><li>310 K、2 fs；水相 3 × 200–500 ns，膜体系初始 3 × 500 ns。</li><li>伞形窗口可从 0.1–0.2 nm、50–100 ns/窗口和 1000 kJ·mol⁻¹·nm⁻² 起步，按窗口重叠与收敛调整。</li></ul></details>
   
-  <div class="md-case-refs"><h3>代表性文献（非本人论文）</h3><p><span>2022</span> <a href="https://doi.org/10.1021/acs.jmedchem.2c00877" target="_blank" rel="noopener">Linker-Dependent Folding Rationalizes PROTAC Cell Permeability</a></p></div>
+  <div class="md-case-refs"><h3>参考文献</h3><p><span>2022</span> <a href="https://doi.org/10.1021/acs.jmedchem.2c00877" target="_blank" rel="noopener">Linker-Dependent Folding Rationalizes PROTAC Cell Permeability</a></p></div>
+  <div class="md-personal-work"><h3>本人相关工作</h3><p>准备中。相关研究结果与数据将在核实后补充。</p></div>
 </section>
 
 <section class="md-case-study" id="md-gpcr" aria-labelledby="md-gpcr-title">
@@ -184,7 +189,8 @@
   <div class="md-case-evidence"><div><h3>核心分析</h3><ul><li>TM6 / TM7 rearrangement</li><li>Peptide orientation / contacts</li><li>ECD / ECL dynamics</li><li>PCA / tICA / state populations</li></ul></div><div><h3>验证与边界</h3><p>结合稳定或 TM6 位移不能单独证明激动活性和信号偏向性；需要 cAMP、β-arrestin、结合与表达对照。概念图不表示替尔泊肽是 GCGR 激动剂。</p></div></div>
   <details class="md-case-parameters"><summary>建议起始参数与采样</summary><ul><li>CHARMM36m 蛋白 + CHARMM36 脂质；POPC / 胆固醇膜，检查修饰多肽的兼容参数。</li><li>310 K、1 bar、2 fs；每体系先 3 × 200 ns，再依据慢变量收敛规划 5 × 1 μs。</li><li>比较一致的受体状态、构建体和 G 蛋白条件，避免把构建差异误认为配体效应。</li></ul></details>
   
-  <div class="md-case-refs"><h3>代表性文献（非本人论文）</h3><p><span>2022</span> <a href="https://www.nature.com/articles/s41467-022-28683-0" target="_blank" rel="noopener">Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors</a></p></div>
+  <div class="md-case-refs"><h3>参考文献</h3><p><span>2022</span> <a href="https://www.nature.com/articles/s41467-022-28683-0" target="_blank" rel="noopener">Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors</a></p></div>
+  <div class="md-personal-work"><h3>本人相关工作</h3><p>准备中。相关研究结果与数据将在核实后补充。</p></div>
 </section>
 
 <section class="md-case-study" id="md-peptide" aria-labelledby="md-peptide-title">
@@ -199,7 +205,8 @@
   <div class="md-case-evidence"><div><h3>核心分析</h3><ul><li>Sequence / topology / conformation</li><li>Membrane adsorption / orientation</li><li>IMHB / polar shielding / PMF</li><li>Membrane integrity / cytosolic delivery</li></ul></div><div><h3>验证与边界</h3><p>套索肽稳定性不意味着高穿膜率。CPP 内吞摄取、直接转位、膜破坏和胞质递送不能混为一谈；示意图不用于定义实际套索肽共价拓扑。</p></div></div>
   <details class="md-case-parameters"><summary>建议起始参数与采样</summary><ul><li>初始比较 5–24 aa；Martini 3 与全原子模型分别验证，不能直接复用时间步长。</li><li>CG 初筛 3 × 500 ns；AA 3 × 200–500 ns；按自由能与慢变量收敛延长。</li><li>显式检查环化键、非天然残基参数与套索拓扑，防止非物理链穿越。</li></ul></details>
   
-  <div class="md-case-refs"><h3>代表性文献（非本人论文）</h3><p><span>2023</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10003141/" target="_blank" rel="noopener">Understanding Passive Membrane Permeation of Peptides: Physical Models and Sampling Methods Compared</a></p></div>
+  <div class="md-case-refs"><h3>参考文献</h3><p><span>2023</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10003141/" target="_blank" rel="noopener">Understanding Passive Membrane Permeation of Peptides: Physical Models and Sampling Methods Compared</a></p></div>
+  <div class="md-personal-work"><h3>本人相关工作</h3><p>准备中。相关研究结果与数据将在核实后补充。</p></div>
 </section>
 
 <section class="md-case-platform"><h2>多尺度计算平台</h2><p><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS</a> · <a href="https://cgmartini.nl/" target="_blank" rel="noopener">Martini</a> · <a href="https://www.charmm-gui.org/" target="_blank" rel="noopener">CHARMM-GUI</a> · <a href="https://www.plumed.org/" target="_blank" rel="noopener">PLUMED</a> · <a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL</a> · <a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis</a></p><h3>采样与结果质量</h3><p>先验证结构、质子化、参数及拓扑，再进行最小化与平衡。独立重复、窗口重叠、时间分块和误差估计共同评估收敛。增强采样或牵引动画须注明偏置；不能把受力转位当作自发穿膜。</p></section>
@@ -279,19 +286,7 @@
 
 </details>
 
-<section class="content-section md-learning" id="md-learning">
-  <h2>学习课程：分子动力学计算</h2>
-  <ol class="case-flow"><li>结构与拓扑</li><li>溶剂化与离子</li><li>能量最小化</li><li>NVT / NPT 平衡</li><li>生产模拟</li><li>轨迹分析</li></ol>
-  <video class="md-lesson-video" controls playsinline preload="metadata" poster="/images/research/transmembrane-peptide-poster.jpg">
-    <source src="/videos/transmembrane-peptide.mp4" type="video/mp4">
-  </video>
-  <p>穿膜肽轨迹实例。轨迹展示不能单独证明结合亲和力或药效；判断需结合采样、重复实验与分析。</p>
-  <h3>GROMACS 入门视频</h3>
-  <iframe class="md-lesson-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/-S1eP-iWE8c" title="Molecular Dynamics Simulation with GROMACS: A Beginner's Tutorial" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <p>外部教程：InSilicoSci；视频语言为英语。 <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">在 YouTube 观看</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">GROMACS 官方分步教程</a></p>
-</section>
-
-
+    
     
     
 

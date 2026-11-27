@@ -111,3 +111,35 @@ body > main { padding: 30px 0 44px; }
   .footer-visitors .visitor-earth { width: 160px; }
   body > main { padding-top: 22px; }
 }
+/* Readable heading hierarchy and study text, shared across all locales. */
+.site-header__inner { grid-template-areas: "brand status" "nav nav" "lang lang"; }
+.site-brand__name { font-size: 24px; line-height: 1.35; }
+.site-brand__field { font-size: 16px; line-height: 1.5; }
+.site-nav { font-size: 18px; gap: 10px 24px; line-height: 1.6; }
+.language-switcher { justify-self: end; font-size: 16px; }
+.language-switcher a { font-size: 16px; }
+:is(.section-cases,.section-tutorials) .page-hero h1 { font-size: 36px; line-height: 1.35; }
+:is(.section-cases,.section-tutorials) .home-main { font-size: 18px; line-height: 1.85; }
+:is(.section-cases,.section-tutorials) .page-hero > p { font-size: 18px; }
+.md-case-intro h2, .md-case-study h2, .md-case-platform h2, .section-tutorials .md-learning h2 { font-size: 30px; line-height: 1.45; }
+.md-case-study h3, .md-case-platform h3, .section-tutorials .md-learning h3 { font-size: 22px; line-height: 1.5; }
+.md-case-index a { font-size: 17px; }
+.md-case-index { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.md-case-status, .md-case-disclosure, .md-case-overview figcaption { font-size: 16px; }
+.md-case-refs { font-size: 18px; }
+.md-case-parameters summary, .md-case-legacy > summary { font-size: 18px; }
+.md-personal-work { border-left: 3px solid #17877d; margin-top: 20px; padding: 4px 16px; }
+.md-personal-work p { margin-bottom: 0; color: #53616a; }
+.md-case-context { min-width: 0; }
+.section-tutorials .case-flow li { font-size: 18px; }
+@media(max-width:760px) {
+  .site-header__inner { grid-template-columns: 1fr; grid-template-areas: "brand" "lang" "status" "nav"; }
+  .site-brand__name { font-size: 21px; }
+  .site-brand__field { font-size: 14px; }
+  .language-switcher { justify-self: start; }
+  .site-nav { font-size: 17px; gap: 10px 18px; }
+  :is(.section-cases,.section-tutorials) .page-hero h1 { font-size: 30px; }
+  .md-case-intro h2, .md-case-study h2, .md-case-platform h2, .section-tutorials .md-learning h2 { font-size: 26px; }
+  .md-case-study h3, .md-case-platform h3, .section-tutorials .md-learning h3 { font-size: 21px; }
+  .md-case-index { grid-template-columns: 1fr; }
+}

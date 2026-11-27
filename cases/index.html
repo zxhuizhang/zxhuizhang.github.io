@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/css/academia.css">
   <link rel="stylesheet" href="/css/site-refresh.css">
 <meta name="generator" content="Hexo 6.3.0"></head>
-<body>
+<body class="section-cases">
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-brand" href="/en/">
@@ -57,6 +57,7 @@
         <a href="/highlights/">Current Highlights</a>
         <a href="/links/">Links</a>
         <a href="/cases/">Case Studies</a>
+        <a href="/tutorials/">Tutorials</a>
       </nav>
       <nav class="language-switcher" aria-label="Language switcher">
         
@@ -100,6 +101,7 @@
       
       
       Case Studies
+      
     </h1>
     <p>From molecular design to experimental validation</p>
   </section>
@@ -139,7 +141,8 @@
   <div class="md-case-evidence"><div><h3>Key analyses</h3><ul><li>H-bond occupancy / lifetime</li><li>RMSD / RMSF</li><li>Interface SASA / water bridges</li><li>PMF / mutation sensitivity</li></ul></div><div><h3>Validation and limitations</h3><p>H-bond occupancy is not binding free energy. MM/PBSA is an auxiliary estimate; residue-level conclusions need mutagenesis and affinity measurements.</p></div></div>
   <details class="md-case-parameters"><summary>Proposed initial parameters and sampling</summary><ul><li>CHARMM36m with compatible TIP3P; 310 K, 1 bar, 150 mM NaCl, 2 fs; isotropic pressure coupling in solution.</li><li>Start with 3 × 200 ns; extend toward 3 × 500 ns or longer according to convergence.</li><li>Initial H-bond criteria: donor–acceptor ≤ 0.35 nm and D–H···A ≥ 150°; report software angle conventions.</li></ul></details>
   
-  <div class="md-case-refs"><h3>Representative literature (not personal publications)</h3><p><span>2021</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8250114/" target="_blank" rel="noopener">All-Atom Simulations and Free-Energy Calculations of Antibodies Bound to the Spike Protein of SARS-CoV-2: The Binding Strength and Multivalent Hydrogen-Bond Interactions</a></p></div>
+  <div class="md-case-refs"><h3>References</h3><p><span>2021</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8250114/" target="_blank" rel="noopener">All-Atom Simulations and Free-Energy Calculations of Antibodies Bound to the Spike Protein of SARS-CoV-2: The Binding Strength and Multivalent Hydrogen-Bond Interactions</a></p></div>
+  <div class="md-personal-work"><h3>My Related Work</h3><p>In preparation. Related results and data will be added after verification.</p></div>
 </section>
 
 <section class="md-case-study" id="md-lnp" aria-labelledby="md-lnp-title">
@@ -154,7 +157,8 @@
   <div class="md-case-evidence"><div><h3>Key analyses</h3><ul><li>Lipid flip-flop / RNA contacts</li><li>Membrane thickness / order</li><li>Water penetration / pore radius</li><li>Curvature / fusion barrier</li></ul></div><div><h3>Validation and limitations</h3><p>A liposome is not an mRNA-LNP. Lipid mixing or pores alone do not establish productive RNA release or in vivo delivery; encapsulation, release and expression readouts are needed.</p></div></div>
   <details class="md-case-parameters"><summary>Proposed initial parameters and sampling</summary><ul><li>Validated Martini 3-compatible topologies; 310 K, 1 bar, 150 mM; test stability before using 10–20 fs steps.</li><li>Semi-isotropic pressure coupling for planar membranes; start with 3 × 1 μs and extend as needed.</li><li>Represent pH 7.4 / 6.5 / 5.5 through justified protonation models, not a single GROMACS pH setting.</li></ul></details>
   <video class="md-case-video" controls playsinline preload="none" poster="/images/liposome-schematic.jpg" aria-label="Original liposome geometry animation: a particle-shape illustration, not an mRNA-LNP internal structure or endosomal-escape trajectory."><source src="/videos/liposome-schematic.mp4" type="video/mp4"></video>
-  <div class="md-case-refs"><h3>Representative literature (not personal publications)</h3><p><span>2025</span> <a href="https://doi.org/10.3390/ijms262411960" target="_blank" rel="noopener">Coarse-Grained Molecular Dynamics Simulations of Lipid Nanodroplets and Endosomal Membranes: Focusing on the Fusion Mechanisms</a></p></div>
+  <div class="md-case-refs"><h3>References</h3><p><span>2025</span> <a href="https://doi.org/10.3390/ijms262411960" target="_blank" rel="noopener">Coarse-Grained Molecular Dynamics Simulations of Lipid Nanodroplets and Endosomal Membranes: Focusing on the Fusion Mechanisms</a></p></div>
+  <div class="md-personal-work"><h3>My Related Work</h3><p>In preparation. Related results and data will be added after verification.</p></div>
 </section>
 
 <section class="md-case-study" id="md-protac" aria-labelledby="md-protac-title">
@@ -169,7 +173,8 @@
   <div class="md-case-evidence"><div><h3>Key analyses</h3><ul><li>IMHB / radius of gyration</li><li>Dynamic 3D PSA / polar SASA</li><li>PMF + local D(z)</li><li>ISDM permeability estimate</li></ul></div><div><h3>Validation and limitations</h3><p>A one-dimensional membrane-normal PMF may miss slow folding and orientation variables. ISDM also requires local diffusion; docking, logP or a PMF maximum alone is not measured cellular permeability.</p></div></div>
   <details class="md-case-parameters"><summary>Proposed initial parameters and sampling</summary><ul><li>CHARMM36 lipids plus checked CGenFF solute parameters; begin with POPC and later include cholesterol.</li><li>310 K, 2 fs; water 3 × 200–500 ns; membrane initially 3 × 500 ns.</li><li>Illustrative umbrella starting values: 0.1–0.2 nm spacing, 50–100 ns/window, 1000 kJ mol⁻¹ nm⁻²; adjust for overlap and convergence.</li></ul></details>
   
-  <div class="md-case-refs"><h3>Representative literature (not personal publications)</h3><p><span>2022</span> <a href="https://doi.org/10.1021/acs.jmedchem.2c00877" target="_blank" rel="noopener">Linker-Dependent Folding Rationalizes PROTAC Cell Permeability</a></p></div>
+  <div class="md-case-refs"><h3>References</h3><p><span>2022</span> <a href="https://doi.org/10.1021/acs.jmedchem.2c00877" target="_blank" rel="noopener">Linker-Dependent Folding Rationalizes PROTAC Cell Permeability</a></p></div>
+  <div class="md-personal-work"><h3>My Related Work</h3><p>In preparation. Related results and data will be added after verification.</p></div>
 </section>
 
 <section class="md-case-study" id="md-gpcr" aria-labelledby="md-gpcr-title">
@@ -184,7 +189,8 @@
   <div class="md-case-evidence"><div><h3>Key analyses</h3><ul><li>TM6 / TM7 rearrangement</li><li>Peptide orientation / contacts</li><li>ECD / ECL dynamics</li><li>PCA / tICA / state populations</li></ul></div><div><h3>Validation and limitations</h3><p>Stable binding or TM6 motion alone does not prove agonism or signaling bias; cAMP, β-arrestin, binding and expression controls are required. The diagram does not imply tirzepatide is a GCGR agonist.</p></div></div>
   <details class="md-case-parameters"><summary>Proposed initial parameters and sampling</summary><ul><li>CHARMM36m proteins with CHARMM36 lipids; POPC/cholesterol; validate modified-peptide parameters.</li><li>310 K, 1 bar, 2 fs; initially 3 × 200 ns/system, then consider 5 × 1 μs based on slow-variable convergence.</li><li>Match receptor states, constructs and G-protein conditions to avoid confounding ligand effects.</li></ul></details>
   
-  <div class="md-case-refs"><h3>Representative literature (not personal publications)</h3><p><span>2022</span> <a href="https://www.nature.com/articles/s41467-022-28683-0" target="_blank" rel="noopener">Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors</a></p></div>
+  <div class="md-case-refs"><h3>References</h3><p><span>2022</span> <a href="https://www.nature.com/articles/s41467-022-28683-0" target="_blank" rel="noopener">Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors</a></p></div>
+  <div class="md-personal-work"><h3>My Related Work</h3><p>In preparation. Related results and data will be added after verification.</p></div>
 </section>
 
 <section class="md-case-study" id="md-peptide" aria-labelledby="md-peptide-title">
@@ -199,7 +205,8 @@
   <div class="md-case-evidence"><div><h3>Key analyses</h3><ul><li>Sequence / topology / conformation</li><li>Membrane adsorption / orientation</li><li>IMHB / polar shielding / PMF</li><li>Membrane integrity / cytosolic delivery</li></ul></div><div><h3>Validation and limitations</h3><p>Lasso stability does not imply high permeability. Endocytosis, direct translocation, membrane disruption and cytosolic delivery are distinct; the illustration does not define a real lasso covalent topology.</p></div></div>
   <details class="md-case-parameters"><summary>Proposed initial parameters and sampling</summary><ul><li>Initial comparison: 5–24 residues; validate Martini 3 and all-atom models separately, including timesteps.</li><li>CG triage: 3 × 500 ns; AA: 3 × 200–500 ns; extend for free-energy and slow-variable convergence.</li><li>Check cyclization bonds, noncanonical parameters and lasso topology; prevent unphysical chain crossing.</li></ul></details>
   
-  <div class="md-case-refs"><h3>Representative literature (not personal publications)</h3><p><span>2023</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10003141/" target="_blank" rel="noopener">Understanding Passive Membrane Permeation of Peptides: Physical Models and Sampling Methods Compared</a></p></div>
+  <div class="md-case-refs"><h3>References</h3><p><span>2023</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10003141/" target="_blank" rel="noopener">Understanding Passive Membrane Permeation of Peptides: Physical Models and Sampling Methods Compared</a></p></div>
+  <div class="md-personal-work"><h3>My Related Work</h3><p>In preparation. Related results and data will be added after verification.</p></div>
 </section>
 
 <section class="md-case-platform"><h2>Multiscale computational platform</h2><p><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS</a> · <a href="https://cgmartini.nl/" target="_blank" rel="noopener">Martini</a> · <a href="https://www.charmm-gui.org/" target="_blank" rel="noopener">CHARMM-GUI</a> · <a href="https://www.plumed.org/" target="_blank" rel="noopener">PLUMED</a> · <a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL</a> · <a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis</a></p><h3>Sampling and evidence quality</h3><p>Validate structures, protonation, parameters and topology before minimization and equilibration. Assess convergence with independent replicates, window overlap, block analysis and uncertainty estimates. Identify biased or steered trajectories explicitly; forced translocation is not spontaneous permeation.</p></section>
@@ -279,19 +286,7 @@
 
 </details>
 
-<section class="content-section md-learning" id="md-learning">
-  <h2>Learning: molecular dynamics</h2>
-  <ol class="case-flow"><li>Structure and topology</li><li>Solvation and ions</li><li>Energy minimization</li><li>NVT / NPT equilibration</li><li>Production simulation</li><li>Trajectory analysis</li></ol>
-  <video class="md-lesson-video" controls playsinline preload="metadata" poster="/images/research/transmembrane-peptide-poster.jpg">
-    <source src="/videos/transmembrane-peptide.mp4" type="video/mp4">
-  </video>
-  <p>Cell-penetrating peptide trajectory example. A trajectory alone does not establish binding affinity or efficacy; sampling, replicates and analysis are needed.</p>
-  <h3>GROMACS beginner tutorial</h3>
-  <iframe class="md-lesson-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/-S1eP-iWE8c" title="Molecular Dynamics Simulation with GROMACS: A Beginner's Tutorial" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <p>External tutorial by InSilicoSci; English audio. <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">Official GROMACS step-by-step tutorial</a></p>
-</section>
-
-
+    
     
     
 
