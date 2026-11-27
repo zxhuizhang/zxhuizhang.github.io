@@ -116,18 +116,95 @@
     
       
 
-<section class="content-section md-learning" id="md-learning">
-  <h2>学習コース：分子動力学計算</h2>
-  <ol class="case-flow"><li>構造・トポロジー</li><li>溶媒・イオン</li><li>エネルギー最小化</li><li>NVT / NPT 平衡化</li><li>本計算</li><li>軌跡解析</li></ol>
-  <video class="md-lesson-video" controls playsinline preload="metadata" poster="/images/research/transmembrane-peptide-poster.jpg">
-    <source src="/videos/transmembrane-peptide.mp4" type="video/mp4">
-  </video>
-  <p>膜透過ペプチドの軌跡例。軌跡だけでは結合親和性や薬効を証明できず、サンプリング・反復・解析が必要です。</p>
-  <h3>GROMACS 入門動画</h3>
-  <iframe class="md-lesson-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/-S1eP-iWE8c" title="Molecular Dynamics Simulation with GROMACS: A Beginner's Tutorial" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <p>外部教材：InSilicoSci。音声は英語です。 <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">YouTube で視聴</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">GROMACS 公式チュートリアル</a></p>
+<section class="md-case-intro" aria-labelledby="md-case-title">
+  <p class="section-kicker">STRUCTURE · DYNAMICS · FUNCTION</p>
+  <h2 id="md-case-title">次世代創薬のための分子動力学</h2>
+  <p>構造・動力学・機能を軸に、分子認識、構造選択、膜送達を結びます。PROTAC、LNP、短鎖ペプチドを膜研究の主軸とし、抗体と GPCR の動的認識へ展開します。</p>
+  <p class="md-case-status">文献に基づく研究計画 · 更新 <time datetime="2026-11-27">2026-11-27</time></p>
+  <p class="md-case-disclosure">以下は研究計画と概念図であり、完了済みの個人研究成果ではありません。AI 図は PDB 座標に基づかず、原子構造やトポロジーの判定には使用できません。条件は未検証の初期案で、収束解析や実測結果は未提示です。</p>
+</section>
+<nav class="md-case-index" aria-label="次世代創薬のための分子動力学">
+  <a href="#md-antibody"><b>01</b><span>抗体・抗原認識：動的水素結合ネットワーク</span></a><a href="#md-lnp"><b>02</b><span>mRNA–LNP：脂質再編成とエンドソーム脱出</span></a><a href="#md-protac"><b>03</b><span>PROTAC：Rule of Five を超える膜透過設計</span></a><a href="#md-gpcr"><b>04</b><span>多標的 GPCR：ペプチド認識と構造選択</span></a><a href="#md-peptide"><b>05</b><span>短鎖・環状・ラッソペプチド：トポロジーと膜透過</span></a>
+</nav>
+
+<section class="md-case-study" id="md-antibody" aria-labelledby="md-antibody-title">
+  <header><p class="section-kicker">CASE 01</p><h2 id="md-antibody-title">抗体・抗原認識：動的水素結合ネットワーク</h2></header>
+  <div class="md-case-overview">
+    <figure>
+      <a href="/images/md-cases/antibody.png" target="_blank" rel="noopener"><img src="/images/md-cases/antibody.png" loading="lazy" decoding="async" width="1672" height="941" alt="抗体・抗原認識：動的水素結合ネットワーク — AI 生成の概念図。実構造や MD 結果ではありません。"></a>
+      <figcaption>AI 生成の概念図。実構造や MD 結果ではありません。</figcaption>
+    </figure>
+    <div class="md-case-context"><h3>科学的課題</h3><p>似た静的結合様式でも挙動が異なる理由を、接触の持続性、水架橋、変異に伴う界面再編成から調べます。</p><h3>シミュレーション戦略</h3><p>Fab・抗原複合体の独立全原子計算で界面と水ネットワークを比較し、必要に応じてアンブレラ法で解離自由エネルギーを調べます。</p></div>
+  </div>
+  <div class="md-case-evidence"><div><h3>主要解析</h3><ul><li>H-bond occupancy / lifetime</li><li>RMSD / RMSF</li><li>Interface SASA / water bridges</li><li>PMF / mutation sensitivity</li></ul></div><div><h3>検証と限界</h3><p>水素結合占有率は結合自由エネルギーではありません。MM/PBSA は補助評価であり、残基の寄与は変異・親和性実験で検証します。</p></div></div>
+  <details class="md-case-parameters"><summary>初期条件・サンプリング案</summary><ul><li>CHARMM36m と互換 TIP3P。310 K、1 bar、150 mM NaCl、2 fs。溶液では等方圧力結合。</li><li>初期 3 × 200 ns。収束に応じて 3 × 500 ns 以上へ延長。</li><li>水素結合の初期基準：供与体・受容体 ≤ 0.35 nm、D–H···A ≥ 150°。角度の定義も報告。</li></ul></details>
+  
+  <div class="md-case-refs"><h3>代表文献（本人の業績ではありません）</h3><p><span>2021</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8250114/" target="_blank" rel="noopener">All-Atom Simulations and Free-Energy Calculations of Antibodies Bound to the Spike Protein of SARS-CoV-2: The Binding Strength and Multivalent Hydrogen-Bond Interactions</a></p></div>
 </section>
 
+<section class="md-case-study" id="md-lnp" aria-labelledby="md-lnp-title">
+  <header><p class="section-kicker">CASE 02</p><h2 id="md-lnp-title">mRNA–LNP：脂質再編成とエンドソーム脱出</h2></header>
+  <div class="md-case-overview">
+    <figure>
+      <a href="/images/liposome-schematic.jpg" target="_blank" rel="noopener"><img src="/images/liposome-schematic.jpg" loading="lazy" decoding="async" width="1672" height="941" alt="mRNA–LNP：脂質再編成とエンドソーム脱出 — 独自のリポソーム幾何学動画。粒子形状の模式図であり、mRNA-LNP の内部構造やエンドソーム脱出軌跡ではありません。"></a>
+      <figcaption>独自のリポソーム幾何学動画。粒子形状の模式図であり、mRNA-LNP の内部構造やエンドソーム脱出軌跡ではありません。</figcaption>
+    </figure>
+    <div class="md-case-context"><h3>科学的課題</h3><p>イオン化脂質のプロトン化は、脂質再編成、膜融合、細胞質送達にどう影響するか。取り込みとエンドソーム脱出を区別します。</p><h3>シミュレーション戦略</h3><p>MC3 または ALC-0315 の液滴・内体膜簡略モデルを構築。粗粒化でプロトン化比率と膜組成を比較し、局所相互作用を全原子で評価します。</p></div>
+  </div>
+  <div class="md-case-evidence"><div><h3>主要解析</h3><ul><li>Lipid flip-flop / RNA contacts</li><li>Membrane thickness / order</li><li>Water penetration / pore radius</li><li>Curvature / fusion barrier</li></ul></div><div><h3>検証と限界</h3><p>リポソームは mRNA-LNP と同一ではありません。混合や膜孔だけで RNA 放出や生体内送達を証明できず、封入・放出・発現評価が必要です。</p></div></div>
+  <details class="md-case-parameters"><summary>初期条件・サンプリング案</summary><ul><li>検証済み Martini 3 互換トポロジー。310 K、1 bar、150 mM。10–20 fs の安定性を事前確認。</li><li>平面膜は半等方圧力結合。初期 3 × 1 μs、必要に応じ延長。</li><li>pH 7.4 / 6.5 / 5.5 は根拠のあるプロトン化モデルで表現し、単一の pH 設定で代用しません。</li></ul></details>
+  <video class="md-case-video" controls playsinline preload="none" poster="/images/liposome-schematic.jpg" aria-label="独自のリポソーム幾何学動画。粒子形状の模式図であり、mRNA-LNP の内部構造やエンドソーム脱出軌跡ではありません。"><source src="/videos/liposome-schematic.mp4" type="video/mp4"></video>
+  <div class="md-case-refs"><h3>代表文献（本人の業績ではありません）</h3><p><span>2025</span> <a href="https://doi.org/10.3390/ijms262411960" target="_blank" rel="noopener">Coarse-Grained Molecular Dynamics Simulations of Lipid Nanodroplets and Endosomal Membranes: Focusing on the Fusion Mechanisms</a></p></div>
+</section>
+
+<section class="md-case-study" id="md-protac" aria-labelledby="md-protac-title">
+  <header><p class="section-kicker">CASE 03</p><h2 id="md-protac-title">PROTAC：Rule of Five を超える膜透過設計</h2></header>
+  <div class="md-case-overview">
+    <figure>
+      <a href="/images/md-cases/protac.png" target="_blank" rel="noopener"><img src="/images/md-cases/protac.png" loading="lazy" decoding="async" width="1672" height="941" alt="PROTAC：Rule of Five を超える膜透過設計 — AI 生成の概念図。実構造や MD 結果ではありません。"></a>
+      <figcaption>AI 生成の概念図。実構造や MD 結果ではありません。</figcaption>
+    </figure>
+    <div class="md-case-context"><h3>科学的課題</h3><p>柔軟なリンカーが開いた構造と折り畳み構造、極性露出、受動透過のエネルギーをどう変えるかを調べます。</p><h3>シミュレーション戦略</h3><p>同系列 PROTAC の水中・膜環境の構造集団を、分子内接触、極性 SASA、拡張サンプリングで比較し、PAMPA を初期基準にします。</p></div>
+  </div>
+  <div class="md-case-evidence"><div><h3>主要解析</h3><ul><li>IMHB / radius of gyration</li><li>Dynamic 3D PSA / polar SASA</li><li>PMF + local D(z)</li><li>ISDM permeability estimate</li></ul></div><div><h3>検証と限界</h3><p>一次元 PMF は遅い折り畳みや配向を捉えない可能性があります。ISDM は局所拡散も必要で、ドッキング、logP、PMF の極大だけでは細胞透過性を示せません。</p></div></div>
+  <details class="md-case-parameters"><summary>初期条件・サンプリング案</summary><ul><li>CHARMM36 脂質と検証した CGenFF 溶質パラメータ。POPC から開始し、後にコレステロールを追加。</li><li>310 K、2 fs。水中 3 × 200–500 ns、膜中の初期計算 3 × 500 ns。</li><li>アンブレラ初期案：間隔 0.1–0.2 nm、50–100 ns/窓、1000 kJ mol⁻¹ nm⁻²。重なりと収束に応じ調整。</li></ul></details>
+  
+  <div class="md-case-refs"><h3>代表文献（本人の業績ではありません）</h3><p><span>2022</span> <a href="https://doi.org/10.1021/acs.jmedchem.2c00877" target="_blank" rel="noopener">Linker-Dependent Folding Rationalizes PROTAC Cell Permeability</a></p></div>
+</section>
+
+<section class="md-case-study" id="md-gpcr" aria-labelledby="md-gpcr-title">
+  <header><p class="section-kicker">CASE 04</p><h2 id="md-gpcr-title">多標的 GPCR：ペプチド認識と構造選択</h2></header>
+  <div class="md-case-overview">
+    <figure>
+      <a href="/images/md-cases/gpcr.png" target="_blank" rel="noopener"><img src="/images/md-cases/gpcr.png" loading="lazy" decoding="async" width="1672" height="941" alt="多標的 GPCR：ペプチド認識と構造選択 — AI 生成の概念図。実構造や MD 結果ではありません。"></a>
+      <figcaption>AI 生成の概念図。実構造や MD 結果ではありません。</figcaption>
+    </figure>
+    <div class="md-case-context"><h3>科学的課題</h3><p>同じペプチドが GLP-1R、GIPR、GCGR で異なる接触を形成する仕組みと、受容体状態の設計への影響を調べます。</p><h3>シミュレーション戦略</h3><p>チルゼパチドの二受容体系と文献の三重作動薬構造を参照し、独立膜計算で細胞外認識と膜貫通ヘリックス運動を比較します。</p></div>
+  </div>
+  <div class="md-case-evidence"><div><h3>主要解析</h3><ul><li>TM6 / TM7 rearrangement</li><li>Peptide orientation / contacts</li><li>ECD / ECL dynamics</li><li>PCA / tICA / state populations</li></ul></div><div><h3>検証と限界</h3><p>結合安定性や TM6 移動だけでは作動活性やバイアスを証明できず、cAMP、β-arrestin、結合・発現対照が必要です。図はチルゼパチドの GCGR 作動性を示しません。</p></div></div>
+  <details class="md-case-parameters"><summary>初期条件・サンプリング案</summary><ul><li>CHARMM36m タンパク質と CHARMM36 脂質。POPC/コレステロール膜、修飾ペプチドのパラメータを検証。</li><li>310 K、1 bar、2 fs。各系 3 × 200 ns から開始し、収束に応じて 5 × 1 μs を検討。</li><li>受容体状態、構築体、G タンパク質条件を揃え、構築差とリガンド効果を区別。</li></ul></details>
+  
+  <div class="md-case-refs"><h3>代表文献（本人の業績ではありません）</h3><p><span>2022</span> <a href="https://www.nature.com/articles/s41467-022-28683-0" target="_blank" rel="noopener">Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors</a></p></div>
+</section>
+
+<section class="md-case-study" id="md-peptide" aria-labelledby="md-peptide-title">
+  <header><p class="section-kicker">CASE 05</p><h2 id="md-peptide-title">短鎖・環状・ラッソペプチド：トポロジーと膜透過</h2></header>
+  <div class="md-case-overview">
+    <figure>
+      <a href="/images/md-cases/peptide.png" target="_blank" rel="noopener"><img src="/images/md-cases/peptide.png" loading="lazy" decoding="async" width="1672" height="941" alt="短鎖・環状・ラッソペプチド：トポロジーと膜透過 — AI 生成の概念図。実構造や MD 結果ではありません。"></a>
+      <figcaption>AI 生成の概念図。実構造や MD 結果ではありません。</figcaption>
+    </figure>
+    <div class="md-case-context"><h3>科学的課題</h3><p>配列、環化、非天然残基、ラッソ構造による遮蔽と膜挙動の改善を検討し、膜吸着、取り込み、細胞質送達を分けて評価します。</p><h3>シミュレーション戦略</h3><p>線状、CPP、環状、ラッソの比較集合を構築。AI 生成・物性選別を粗粒化、全原子計算、自由エネルギー解析、実験に接続します。</p></div>
+  </div>
+  <div class="md-case-evidence"><div><h3>主要解析</h3><ul><li>Sequence / topology / conformation</li><li>Membrane adsorption / orientation</li><li>IMHB / polar shielding / PMF</li><li>Membrane integrity / cytosolic delivery</li></ul></div><div><h3>検証と限界</h3><p>ラッソの安定性は高透過性を意味しません。内吞、直接移行、膜破壊、細胞質送達は区別し、概念図で実際の共有結合トポロジーを定義しません。</p></div></div>
+  <details class="md-case-parameters"><summary>初期条件・サンプリング案</summary><ul><li>初期比較は 5–24 残基。Martini 3 と全原子モデルは時間刻みも含め個別に検証。</li><li>CG 初期 3 × 500 ns、AA 3 × 200–500 ns。収束に応じ延長。</li><li>環化結合、非天然残基、ラッソ構造を確認し、非物理的な鎖の通り抜けを防止。</li></ul></details>
+  
+  <div class="md-case-refs"><h3>代表文献（本人の業績ではありません）</h3><p><span>2023</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10003141/" target="_blank" rel="noopener">Understanding Passive Membrane Permeation of Peptides: Physical Models and Sampling Methods Compared</a></p></div>
+</section>
+
+<section class="md-case-platform"><h2>マルチスケール計算基盤</h2><p><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS</a> · <a href="https://cgmartini.nl/" target="_blank" rel="noopener">Martini</a> · <a href="https://www.charmm-gui.org/" target="_blank" rel="noopener">CHARMM-GUI</a> · <a href="https://www.plumed.org/" target="_blank" rel="noopener">PLUMED</a> · <a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL</a> · <a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis</a></p><h3>サンプリングと根拠の品質</h3><p>構造、プロトン化、パラメータ、トポロジーを検証してから最小化と平衡化を行います。独立反復、窓の重なり、ブロック解析、誤差評価で収束を確認します。バイアス付き軌跡は明記し、強制的な移動を自発的な膜透過と解釈しません。</p></section>
+
+<details class="md-case-legacy"><summary>その他の分子設計・実験検証の枠組み</summary>
 <nav class="case-index" aria-label="事例研究">
   
     <a href="#screening"><span>01</span> 低分子スクリーニングと最適化</a>
@@ -199,6 +276,20 @@
     </figure>
     <p class="metric-note">結果・データ準備中</p>
   </section>
+
+</details>
+
+<section class="content-section md-learning" id="md-learning">
+  <h2>学習コース：分子動力学計算</h2>
+  <ol class="case-flow"><li>構造・トポロジー</li><li>溶媒・イオン</li><li>エネルギー最小化</li><li>NVT / NPT 平衡化</li><li>本計算</li><li>軌跡解析</li></ol>
+  <video class="md-lesson-video" controls playsinline preload="metadata" poster="/images/research/transmembrane-peptide-poster.jpg">
+    <source src="/videos/transmembrane-peptide.mp4" type="video/mp4">
+  </video>
+  <p>膜透過ペプチドの軌跡例。軌跡だけでは結合親和性や薬効を証明できず、サンプリング・反復・解析が必要です。</p>
+  <h3>GROMACS 入門動画</h3>
+  <iframe class="md-lesson-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/-S1eP-iWE8c" title="Molecular Dynamics Simulation with GROMACS: A Beginner's Tutorial" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p>外部教材：InSilicoSci。音声は英語です。 <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">YouTube で視聴</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">GROMACS 公式チュートリアル</a></p>
+</section>
 
 
     
