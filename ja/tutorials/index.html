@@ -118,6 +118,46 @@
     
     
       
+<section class="content-section learning-hub">
+<h2>チュートリアルガイド</h2>
+<p>独自の学習ガイドであり、全文翻訳ではありません。確認日：2026-11-29。</p>
+
+<article class="learning-guide" id="backprop">
+<h3>誤差逆伝播：連鎖律から学習へ</h3>
+<p>原文は第8章の演習を扱い、誤差逆伝播と行列表現を説明します。</p>
+<p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">原文を読む</a></p>
+<details><summary>ガイドを開く</summary><ol><li>偏微分・連鎖律・行列の次元を確認します。</li><li>2層ネットワークの勾配を手計算し、自動微分と比較します。</li><li>分子モデルではデータ分割とリークも確認します。勾配の正しさだけでは予測を保証できません。</li></ol></details>
+</article>
+<article class="learning-guide" id="presets">
+<h3>PyMOLの表示プリセット</h3>
+<p>原文は旧版PyMOLのpresetメニューと表示設定の関係を説明しています。</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">原文を読む</a></p>
+<details><summary>ガイドを開く</summary><ol><li>構造のコピーでcartoon・sticks・surfaceを比較します。</li><li>リガンド・鎖・残基選択を記録します。</li><li>セッションとコマンドを保存します。版による違いに注意してください。</li></ol></details>
+</article>
+<article class="learning-guide" id="plddt">
+<h3>pLDDT：予測構造の信頼度を読む</h3>
+<p>原文はPyMOL・Chimera・ChimeraXでのAlphaFold信頼度の配色を扱います。</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">原文を読む</a></p>
+<details><summary>ガイドを開く</summary><ol><li>値が実験B因子ではなくpLDDTであることを確認します。</li><li>使用ソフトに合うコマンドを選び、凡例を付けます。</li><li>低信頼度領域は慎重に解釈します。高pLDDTは活性の証明ではありません。</li></ol></details>
+</article>
+<h2>研究ツール集</h2>
+<div class="tool-filters">
+<label>検索 <input type="search" id="tool-search"></label>
+<label>分類 <select id="tool-category"><option value="">すべて</option><option value="MD">MD</option><option value="Structure">Structure</option><option value="Chemistry">Chemistry</option><option value="AI">AI</option><option value="Learning">Learning</option></select></label>
+</div>
+<p id="tool-count" aria-live="polite"></p>
+<div class="tool-grid"><article class="tool-entry" data-category="MD"><h3><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="MD"><h3><a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.cgl.ucsf.edu/chimerax/" target="_blank" rel="noopener">ChimeraX ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://www.rdkit.org/" target="_blank" rel="noopener">RDKit ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://github.com/deepseek-ai" target="_blank" rel="noopener">DeepSeek ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://openai.com/" target="_blank" rel="noopener">OpenAI ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://zenn.dev/yoshitakamo" target="_blank" rel="noopener">Zenn / DR YOSHITAKA ↗</a></h3><p>Learning</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://qiita.com/Ag_smith" target="_blank" rel="noopener">Qiita / Ag_smith ↗</a></h3><p>Learning</p></article></div>
+<p id="tool-empty" hidden>該当するツールがありません。</p>
+<section id="protein-game" class="content-section">
+<h2>遊び：Protein Fighter</h2>
+<p>タンパク質対戦ゲームへの外部リンクです。ゲームのルールは実際の分子間相互作用やMDを表しません。</p>
+<a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">ProteinFighter を開く ↗</a>
+</section>
+</section>
+<script defer src="/js/learning-hub.js"></script>
+
+      <details><summary>MD実演と補足資料</summary>
+      
 <section class="content-section md-learning" id="md-learning">
   <h2>学習コース：分子動力学計算</h2>
   <ol class="case-flow"><li>構造・トポロジー</li><li>溶媒・イオン</li><li>エネルギー最小化</li><li>NVT / NPT 平衡化</li><li>本計算</li><li>軌跡解析</li></ol>
@@ -130,6 +170,7 @@
   <p>外部教材：InSilicoSci。音声は英語です。 <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">YouTube で視聴</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">GROMACS 公式チュートリアル</a></p>
 </section>
 
+      </details>
     
     
 

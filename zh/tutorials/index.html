@@ -118,6 +118,46 @@
     
     
       
+<section class="content-section learning-hub">
+<h2>教程导读</h2>
+<p>原创导读与学习建议，非原文全文翻译。核验日期：2026-11-29。</p>
+
+<article class="learning-guide" id="backprop">
+<h3>反向传播：从链式法则到模型训练</h3>
+<p>原文给出深度学习第八章的习题解答，涉及反向传播与矩阵表达。</p>
+<p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">阅读日文原文</a></p>
+<details><summary>展开站内导读</summary><ol><li>先复习偏导数、链式法则与矩阵维度。</li><li>手算一个两层网络的梯度，再与自动微分比较。</li><li>用于分子模型时，另行检查数据划分与目标泄漏；梯度正确不等于预测可靠。</li></ol></details>
+</article>
+<article class="learning-guide" id="presets">
+<h3>PyMOL：结构显示预设导读</h3>
+<p>原文介绍 PyMOL 的 preset 菜单及显示设置之间的关系，示例基于较早版本。</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">阅读日文原文</a></p>
+<details><summary>展开站内导读</summary><ol><li>使用一份结构副本，比较 cartoon、sticks 和 surface 的用途。</li><li>记录配体、链编号和残基选择，避免隐藏关键结构。</li><li>保存会话和命令脚本；不同版本菜单可能不同。</li></ol></details>
+</article>
+<article class="learning-guide" id="plddt">
+<h3>pLDDT：读懂预测结构的置信度</h3>
+<p>原文提供在 PyMOL、Chimera 和 ChimeraX 中展示 AlphaFold 置信度配色的方法。</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">阅读日文原文</a></p>
+<details><summary>展开站内导读</summary><ol><li>确认文件字段保存的是 pLDDT，而不是实验温度因子。</li><li>对照原文选择适合软件版本的命令，并显示图例。</li><li>低置信度区域需谨慎解释；高 pLDDT 不等于结合活性或药效。</li></ol></details>
+</article>
+<h2>科研工具箱</h2>
+<div class="tool-filters">
+<label>搜索 <input type="search" id="tool-search"></label>
+<label>分类 <select id="tool-category"><option value="">全部</option><option value="MD">MD</option><option value="Structure">Structure</option><option value="Chemistry">Chemistry</option><option value="AI">AI</option><option value="Learning">Learning</option></select></label>
+</div>
+<p id="tool-count" aria-live="polite"></p>
+<div class="tool-grid"><article class="tool-entry" data-category="MD"><h3><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="MD"><h3><a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.cgl.ucsf.edu/chimerax/" target="_blank" rel="noopener">ChimeraX ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://www.rdkit.org/" target="_blank" rel="noopener">RDKit ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://github.com/deepseek-ai" target="_blank" rel="noopener">DeepSeek ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://openai.com/" target="_blank" rel="noopener">OpenAI ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://zenn.dev/yoshitakamo" target="_blank" rel="noopener">Zenn / DR YOSHITAKA ↗</a></h3><p>Learning</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://qiita.com/Ag_smith" target="_blank" rel="noopener">Qiita / Ag_smith ↗</a></h3><p>Learning</p></article></div>
+<p id="tool-empty" hidden>没有匹配的工具。</p>
+<section id="protein-game" class="content-section">
+<h2>娱乐：蛋白质竞技场</h2>
+<p>蛋白质对战游戏的外部入口。游戏规则不代表真实蛋白相互作用或分子动力学。</p>
+<a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">前往 ProteinFighter ↗</a>
+</section>
+</section>
+<script defer src="/js/learning-hub.js"></script>
+
+      <details><summary>分子动力学演示与补充资料</summary>
+      
 <section class="content-section md-learning" id="md-learning">
   <h2>学习课程：分子动力学计算</h2>
   <ol class="case-flow"><li>结构与拓扑</li><li>溶剂化与离子</li><li>能量最小化</li><li>NVT / NPT 平衡</li><li>生产模拟</li><li>轨迹分析</li></ol>
@@ -130,6 +170,7 @@
   <p>外部教程：InSilicoSci；视频语言为英语。 <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">在 YouTube 观看</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">GROMACS 官方分步教程</a></p>
 </section>
 
+      </details>
     
     
 

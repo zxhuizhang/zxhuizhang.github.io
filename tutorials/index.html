@@ -118,6 +118,46 @@
     
     
       
+<section class="content-section learning-hub">
+<h2>Reading guides</h2>
+<p>Original reading notes, not full translations. Checked: 2026-11-29.</p>
+
+<article class="learning-guide" id="backprop">
+<h3>Backpropagation: from chain rule to training</h3>
+<p>The source presents chapter-eight exercises on backpropagation and matrix notation.</p>
+<p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">Japanese original</a></p>
+<details><summary>Read guide here</summary><ol><li>Review partial derivatives, chain rule and matrix shapes.</li><li>Compute gradients for a two-layer network and compare with autodiff.</li><li>For molecular models, audit splits and target leakage; correct gradients do not guarantee reliable predictions.</li></ol></details>
+</article>
+<article class="learning-guide" id="presets">
+<h3>PyMOL structure display presets</h3>
+<p>The article explains the preset menu and display settings using an older PyMOL version.</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">Japanese original</a></p>
+<details><summary>Read guide here</summary><ol><li>Use a structure copy to compare cartoon, sticks and surface.</li><li>Record ligand, chain and residue selections.</li><li>Save both session and commands; menus may differ between versions.</li></ol></details>
+</article>
+<article class="learning-guide" id="plddt">
+<h3>pLDDT: reading structure confidence</h3>
+<p>The source covers AlphaFold confidence coloring in PyMOL, Chimera and ChimeraX.</p>
+<p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">Japanese original</a></p>
+<details><summary>Read guide here</summary><ol><li>Confirm that the field stores pLDDT, not experimental B factors.</li><li>Choose commands for your software version and include a legend.</li><li>Interpret low-confidence regions cautiously; high pLDDT is not evidence of activity.</li></ol></details>
+</article>
+<h2>Research toolbox</h2>
+<div class="tool-filters">
+<label>Search <input type="search" id="tool-search"></label>
+<label>Category <select id="tool-category"><option value="">All</option><option value="MD">MD</option><option value="Structure">Structure</option><option value="Chemistry">Chemistry</option><option value="AI">AI</option><option value="Learning">Learning</option></select></label>
+</div>
+<p id="tool-count" aria-live="polite"></p>
+<div class="tool-grid"><article class="tool-entry" data-category="MD"><h3><a href="https://www.gromacs.org/" target="_blank" rel="noopener">GROMACS ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="MD"><h3><a href="https://www.mdanalysis.org/" target="_blank" rel="noopener">MDAnalysis ↗</a></h3><p>MD</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://pymol.org/" target="_blank" rel="noopener">PyMOL ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.cgl.ucsf.edu/chimerax/" target="_blank" rel="noopener">ChimeraX ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Structure"><h3><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB ↗</a></h3><p>Structure</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://www.rdkit.org/" target="_blank" rel="noopener">RDKit ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="Chemistry"><h3><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem ↗</a></h3><p>Chemistry</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://github.com/deepseek-ai" target="_blank" rel="noopener">DeepSeek ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="AI"><h3><a href="https://openai.com/" target="_blank" rel="noopener">OpenAI ↗</a></h3><p>AI</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://zenn.dev/yoshitakamo" target="_blank" rel="noopener">Zenn / DR YOSHITAKA ↗</a></h3><p>Learning</p></article><article class="tool-entry" data-category="Learning"><h3><a href="https://qiita.com/Ag_smith" target="_blank" rel="noopener">Qiita / Ag_smith ↗</a></h3><p>Learning</p></article></div>
+<p id="tool-empty" hidden>No matching tools.</p>
+<section id="protein-game" class="content-section">
+<h2>Play: Protein Fighter</h2>
+<p>External protein battle game. Game mechanics do not represent physical protein interactions or molecular dynamics.</p>
+<a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">Open ProteinFighter ↗</a>
+</section>
+</section>
+<script defer src="/js/learning-hub.js"></script>
+
+      <details><summary>MD demonstrations and additional resources</summary>
+      
 <section class="content-section md-learning" id="md-learning">
   <h2>Learning: molecular dynamics</h2>
   <ol class="case-flow"><li>Structure and topology</li><li>Solvation and ions</li><li>Energy minimization</li><li>NVT / NPT equilibration</li><li>Production simulation</li><li>Trajectory analysis</li></ol>
@@ -130,6 +170,7 @@
   <p>External tutorial by InSilicoSci; English audio. <a href="https://www.youtube.com/watch?v=-S1eP-iWE8c" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://tutorials.gromacs.org/md-intro-tutorial.html" target="_blank" rel="noopener">Official GROMACS step-by-step tutorial</a></p>
 </section>
 
+      </details>
     
     
 
