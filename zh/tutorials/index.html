@@ -8,7 +8,7 @@
   <meta name="description" content="张鑫个人学术主页：中科院杭州医学所助理研究员，研究 AI 辅助小分子和多肽类药物设计、天然产物筛选、分子动力学模拟与药物重定位。">
   <meta name="author" content="Zhangxin Hui">
   <link rel="stylesheet" href="/css/academia.css">
-  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129">
+  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129-lessons">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="section-tutorials">
   <header class="site-header">
@@ -126,19 +126,121 @@
 <h3>反向传播：从链式法则到模型训练</h3>
 <p>原文给出深度学习第八章的习题解答，涉及反向传播与矩阵表达。</p>
 <p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">阅读日文原文</a></p>
-<details><summary>展开站内导读</summary><ol><li>先复习偏导数、链式法则与矩阵维度。</li><li>手算一个两层网络的梯度，再与自动微分比较。</li><li>用于分子模型时，另行检查数据划分与目标泄漏；梯度正确不等于预测可靠。</li></ol></details>
+<details class="lesson-detail"><summary>打开完整实践教程</summary>
+
+<p>目标：用一个标量模型验证梯度，再完成一次参数更新。本例是原创教学练习，不是分子活性预测模型。仅需 Python 3；最后的自动微分对照额外需要 PyTorch。</p>
+
+<h4>1. 明确输入、模型与损失</h4><p>设输入 x=2，目标 y=3，初始权重 w=0.5。预测为 w×x，平方损失为 (w×x−y)²。链式法则给出 dL/dw=2(wx−y)x。本例故意保持简单，以便手算复核。</p>
+
+
+<h4>2. 运行可复现练习</h4><p>将以下代码作为 gradient_check.py 运行：python gradient_check.py。只使用标准库，不需要 GPU 或数据下载。</p>
+<pre class="lesson-code"><code>x, y, w = 2.0, 3.0, 0.5
+lr, eps = 0.1, 1e-6
+
+def loss(weight):
+    return (weight * x - y) ** 2
+
+grad = 2 * (w * x - y) * x
+finite_diff = (loss(w + eps) - loss(w - eps)) / (2 * eps)
+new_w = w - lr * grad
+print(f&#39;gradient={grad:.6f}, finite_diff={finite_diff:.6f}&#39;)
+print(f&#39;weight={new_w:.6f}, loss={loss(new_w):.6f}&#39;)
+assert abs(grad - finite_diff) &lt; 1e-5
+assert loss(new_w) &lt; loss(w)</code></pre>
+
+<h4>3. 检查输出与自动微分</h4><p>应得到 gradient=-8，更新后 weight=1.3，loss=0.16（初始损失为4）。已安装 PyTorch 时可运行以下对照；打印梯度也应为 -8。</p>
+<pre class="lesson-code"><code>import torch
+w = torch.tensor(0.5, requires_grad=True)
+loss = (w * 2.0 - 3.0) ** 2
+loss.backward()
+print(w.grad.item())</code></pre>
+
+<h4>4. 排错与迁移到药物模型</h4><p>梯度符号错误时，先检查更新式是减去梯度。有限差分的 eps 过小会产生舍入误差。重复调用 backward 会累积梯度，训练循环需清零。真实分子任务还需独立测试集、骨架或同源性划分，以及泄漏检查；训练损失下降不能证明药效。</p>
+
+
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html" target="_blank" rel="noopener">命令与技术参考 ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="presets">
 <h3>PyMOL：结构显示预设导读</h3>
 <p>原文介绍 PyMOL 的 preset 菜单及显示设置之间的关系，示例基于较早版本。</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">阅读日文原文</a></p>
-<details><summary>展开站内导读</summary><ol><li>使用一份结构副本，比较 cartoon、sticks 和 surface 的用途。</li><li>记录配体、链编号和残基选择，避免隐藏关键结构。</li><li>保存会话和命令脚本；不同版本菜单可能不同。</li></ol></details>
+<details class="lesson-detail"><summary>打开完整实践教程</summary>
+
+<p>目标：在同一个蛋白结构上比较主链、侧链和表面，并导出图片与会话。需要已安装的 PyMOL 和一份本地 PDB 文件；在 PyMOL 命令行运行，不是在 PowerShell 中运行。</p>
+
+<h4>1. 加载并检查结构</h4><p>将路径改为实际文件位置。下面统一将对象命名为 lesson_protein。先检查原子数与链编号；对象名冲突时请在新会话中练习。</p>
+<pre class="lesson-code"><code>load &#34;C:/data/protein.pdb&#34;, lesson_protein
+count_atoms lesson_protein
+print(cmd.get_chains(&#34;lesson_protein&#34;))
+hide everything, lesson_protein
+show cartoon, lesson_protein and polymer.protein
+color teal, lesson_protein and polymer.protein
+orient lesson_protein</code></pre>
+
+<h4>2. 比较侧链和表面</h4><p>将 chain A 与 resi 10-20 改成结构中存在的链和残基。先显示局部棒状结构，再叠加半透明表面；如果看不到选区，先检查选中的原子数。</p>
+<pre class="lesson-code"><code>select lesson_site, lesson_protein and chain A and resi 10-20
+count_atoms lesson_site
+show sticks, lesson_site
+show surface, lesson_protein and polymer.protein
+set transparency, 0.55, lesson_protein
+zoom lesson_protein</code></pre>
+
+<h4>3. 导出图像与可编辑会话</h4><p>先切换到一个可写目录，再渲染。PNG 是最终图片，PSE 保留可编辑视角和对象。大分辨率光线追踪可能较慢，可先用 800×600 测试。</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_structure.png
+save lesson_structure.pse</code></pre>
+
+<h4>4. 注意事项与自测</h4><p>不要为了画面干净而直接删除金属、辅因子或水；它们可能具有功能意义。表面外观不是结合能。练习：隐藏表面后确认 cartoon 和 sticks 仍存在，再重新打开 PSE 检查视角。原文预设菜单基于旧版本，这里使用显式命令减少菜单差异。</p>
+
+
+<p><a href="https://pymolwiki.org/index.php/Show" target="_blank" rel="noopener">命令与技术参考 ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="plddt">
 <h3>pLDDT：读懂预测结构的置信度</h3>
 <p>原文提供在 PyMOL、Chimera 和 ChimeraX 中展示 AlphaFold 置信度配色的方法。</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">阅读日文原文</a></p>
-<details><summary>展开站内导读</summary><ol><li>确认文件字段保存的是 pLDDT，而不是实验温度因子。</li><li>对照原文选择适合软件版本的命令，并显示图例。</li><li>低置信度区域需谨慎解释；高 pLDDT 不等于结合活性或药效。</li></ol></details>
+<details class="lesson-detail"><summary>打开完整实践教程</summary>
+
+<p>目标：正确识别 AlphaFold PDB 中的置信度字段并分箱着色。仅用于已确认将 pLDDT 写入 B-factor 栏的预测 PDB；不可直接套用到实验结构或任意 mmCIF。</p>
+
+<h4>1. 确认来源和数值</h4><p>下载预测模型时保留模型ID、来源与版本信息。修改下方路径。范围在0–100只是必要检查，不能单凭范围认定字段就是pLDDT；仍需核对下载说明。</p>
+<pre class="lesson-code"><code>load &#34;C:/data/alphafold_model.pdb&#34;, lesson_af
+python
+from pymol import cmd
+values = [a.b for a in cmd.get_model(&#34;lesson_af and name CA&#34;).atom]
+if not values:
+    raise ValueError(&#34;No CA atoms: check the object and file&#34;)
+print(&#34;CA count, min, max:&#34;, len(values), min(values), max(values))
+python end</code></pre>
+
+<h4>2. 分箱着色</h4><p>使用互不重叠的四个区间。橙色&lt;50，黄色50–70，青色70–90，蓝色≥90。先把其他值设成灰色，便于发现缺失或异常。</p>
+<pre class="lesson-code"><code>hide everything, lesson_af
+show cartoon, lesson_af
+color gray70, lesson_af
+set_color conf_low, [1.0, 0.49, 0.27]
+set_color conf_mid, [1.0, 0.86, 0.08]
+set_color conf_good, [0.40, 0.80, 0.95]
+set_color conf_high, [0.0, 0.33, 0.84]
+color conf_low, lesson_af and b &gt;= 0 and b &lt; 50
+color conf_mid, lesson_af and b &gt;= 50 and b &lt; 70
+color conf_good, lesson_af and b &gt;= 70 and b &lt; 90
+color conf_high, lesson_af and b &gt;= 90 and b &lt;= 100
+orient lesson_af</code></pre>
+
+<h4>3. 保存与报告</h4><p>输出图时同时标注四段图例、模型版本和数据来源。PDB 的 B-factor 被用作存储字段，不应在图注中写成实验温度因子。</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_confidence.png
+save lesson_confidence.pse</code></pre>
+
+<h4>4. 解释边界和常见错误</h4><p>全蓝不一定表示可靠：可能读错字段或输入本来没有置信度。低分区域可能是无序区，也可能反映建模不确定性，不能直接断言没有功能。pLDDT关注局部结构置信度；跨结构域相对位置应结合PAE等指标，结合活性仍需独立证据。</p>
+
+
+<p><a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">命令与技术参考 ↗</a></p>
+</details>
 </article>
 <h2>科研工具箱</h2>
 <div class="tool-filters">
@@ -150,6 +252,35 @@
 <p id="tool-empty" hidden>没有匹配的工具。</p>
 <section id="protein-game" class="content-section">
 <h2>娱乐：蛋白质竞技场</h2>
+
+<div class="protein-arena" data-arena>
+<svg class="arena-scene" viewBox="0 0 800 300" role="img" aria-labelledby="arena-title arena-description">
+<title id="arena-title">双蛋白对战示意动画</title>
+<desc id="arena-description">青色与紫红色的抽象蛋白角色靠近、碰撞并退回。不是实际结构或物理模拟。</desc>
+<rect width="800" height="300" fill="#f0f5f4"/>
+<path d="M30 253H770 M90 273H710" stroke="#abbfbc" stroke-width="2"/>
+<text x="35" y="35" fill="#136f78" font-size="18">PROTEIN A</text>
+<text x="650" y="35" fill="#993666" font-size="18">PROTEIN B</text>
+<g class="fighter fighter-a" stroke="#136f78" fill="#76d6c8">
+<path d="M110 130C160 55 230 205 270 100S170 70 140 160S260 200 265 145" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="110" cy="130" r="12" stroke-width="2"/><circle cx="145" cy="100" r="12" stroke-width="2"/><circle cx="180" cy="135" r="12" stroke-width="2"/><circle cx="215" cy="155" r="12" stroke-width="2"/><circle cx="250" cy="130" r="12" stroke-width="2"/><circle cx="270" cy="100" r="12" stroke-width="2"/><circle cx="235" cy="80" r="12" stroke-width="2"/><circle cx="195" cy="95" r="12" stroke-width="2"/><circle cx="160" cy="130" r="12" stroke-width="2"/><circle cx="140" cy="160" r="12" stroke-width="2"/><circle cx="180" cy="190" r="12" stroke-width="2"/><circle cx="225" cy="183" r="12" stroke-width="2"/><circle cx="265" cy="145" r="12" stroke-width="2"/>
+<path d="M165 192L150 240M220 190L240 240M260 145L295 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="fighter fighter-b" stroke="#993666" fill="#ed9ac3">
+<path d="M525 120C565 200 650 55 690 135S560 205 540 145S650 65 670 110" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="525" cy="120" r="12" stroke-width="2"/><circle cx="555" cy="150" r="12" stroke-width="2"/><circle cx="590" cy="135" r="12" stroke-width="2"/><circle cx="625" cy="100" r="12" stroke-width="2"/><circle cx="665" cy="100" r="12" stroke-width="2"/><circle cx="690" cy="135" r="12" stroke-width="2"/><circle cx="675" cy="175" r="12" stroke-width="2"/><circle cx="635" cy="185" r="12" stroke-width="2"/><circle cx="590" cy="180" r="12" stroke-width="2"/><circle cx="550" cy="165" r="12" stroke-width="2"/><circle cx="540" cy="145" r="12" stroke-width="2"/><circle cx="575" cy="110" r="12" stroke-width="2"/><circle cx="620" cy="90" r="12" stroke-width="2"/><circle cx="670" cy="110" r="12" stroke-width="2"/>
+<path d="M575 187L555 240M640 190L660 240M540 145L505 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="arena-impact" stroke="#b47700" stroke-width="5"><path d="M400 90V65M375 100L355 80M425 100L445 80M370 140H342M430 140H458M390 170L380 190M410 170L420 190"/></g>
+</svg>
+<div class="arena-controls">
+<button type="button" data-arena-toggle aria-pressed="false" data-play="播放动画" data-pause="暂停动画">播放动画</button>
+<button type="button" data-arena-reset>重播</button>
+</div>
+<p>本站原创娱乐示意：双方接近、碰撞、退回。点击播放观看；不采用真实 PDB，也不计算胜负或结合能。</p>
+</div>
+<script defer src="/js/protein-arena.js"></script>
+
 <p>蛋白质对战游戏的外部入口。游戏规则不代表真实蛋白相互作用或分子动力学。</p>
 <a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">前往 ProteinFighter ↗</a>
 </section>

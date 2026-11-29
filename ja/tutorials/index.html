@@ -8,7 +8,7 @@
   <meta name="description" content="張鑫の学術ページ：AI 支援創薬、バイオインフォマティクス、ペプチド設計、天然物スクリーニング、分子動力学、ドラッグリポジショニング。">
   <meta name="author" content="Zhangxin Hui">
   <link rel="stylesheet" href="/css/academia.css">
-  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129">
+  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129-lessons">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="section-tutorials">
   <header class="site-header">
@@ -126,19 +126,121 @@
 <h3>誤差逆伝播：連鎖律から学習へ</h3>
 <p>原文は第8章の演習を扱い、誤差逆伝播と行列表現を説明します。</p>
 <p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">原文を読む</a></p>
-<details><summary>ガイドを開く</summary><ol><li>偏微分・連鎖律・行列の次元を確認します。</li><li>2層ネットワークの勾配を手計算し、自動微分と比較します。</li><li>分子モデルではデータ分割とリークも確認します。勾配の正しさだけでは予測を保証できません。</li></ol></details>
+<details class="lesson-detail"><summary>実践チュートリアルを開く</summary>
+
+<p>目的：スカラー模型の勾配を検証し、パラメータを1回更新します。独自の練習であり、分子活性予測モデルではありません。Python 3を使用し、自動微分の比較にはPyTorchが必要です。</p>
+
+<h4>1. 入力・モデル・損失</h4><p>x=2、目標y=3、初期重みw=0.5とします。予測はwx、損失は(wx−y)²です。連鎖律からdL/dw=2(wx−y)xとなり、手計算で検証できます。</p>
+
+
+<h4>2. 再現可能な練習</h4><p>以下をgradient_check.pyとしてpython gradient_check.pyで実行します。GPU、データの取得、外部ライブラリは不要です。</p>
+<pre class="lesson-code"><code>x, y, w = 2.0, 3.0, 0.5
+lr, eps = 0.1, 1e-6
+
+def loss(weight):
+    return (weight * x - y) ** 2
+
+grad = 2 * (w * x - y) * x
+finite_diff = (loss(w + eps) - loss(w - eps)) / (2 * eps)
+new_w = w - lr * grad
+print(f&#39;gradient={grad:.6f}, finite_diff={finite_diff:.6f}&#39;)
+print(f&#39;weight={new_w:.6f}, loss={loss(new_w):.6f}&#39;)
+assert abs(grad - finite_diff) &lt; 1e-5
+assert loss(new_w) &lt; loss(w)</code></pre>
+
+<h4>3. 出力と自動微分</h4><p>期待値：gradient=-8、更新後weight=1.3、loss=0.16（初期損失4）。PyTorchがあれば以下でも勾配-8を確認できます。</p>
+<pre class="lesson-code"><code>import torch
+w = torch.tensor(0.5, requires_grad=True)
+loss = (w * 2.0 - 3.0) ** 2
+loss.backward()
+print(w.grad.item())</code></pre>
+
+<h4>4. トラブル対策と分子モデル</h4><p>損失が増える場合は更新式の符号を確認します。epsが小さすぎると丸め誤差が出ます。backwardの反復では勾配が蓄積するため、学習時には初期化します。分子課題では独立テスト、骨格・相同性を考慮した分割、リーク検査が必要です。</p>
+
+
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html" target="_blank" rel="noopener">技術資料 ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="presets">
 <h3>PyMOLの表示プリセット</h3>
 <p>原文は旧版PyMOLのpresetメニューと表示設定の関係を説明しています。</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">原文を読む</a></p>
-<details><summary>ガイドを開く</summary><ol><li>構造のコピーでcartoon・sticks・surfaceを比較します。</li><li>リガンド・鎖・残基選択を記録します。</li><li>セッションとコマンドを保存します。版による違いに注意してください。</li></ol></details>
+<details class="lesson-detail"><summary>実践チュートリアルを開く</summary>
+
+<p>目的：同じタンパク質の主鎖・側鎖・表面を比較し、画像とセッションを保存します。PyMOLとローカルPDBが必要です。PowerShellではなくPyMOLのコマンド欄で実行します。</p>
+
+<h4>1. 構造の読み込みと確認</h4><p>パスを実際のファイルに置き換えます。オブジェクト名はlesson_proteinです。原子数と鎖IDを確認し、名前の重複を避けるため新しいセッションで練習します。</p>
+<pre class="lesson-code"><code>load &#34;C:/data/protein.pdb&#34;, lesson_protein
+count_atoms lesson_protein
+print(cmd.get_chains(&#34;lesson_protein&#34;))
+hide everything, lesson_protein
+show cartoon, lesson_protein and polymer.protein
+color teal, lesson_protein and polymer.protein
+orient lesson_protein</code></pre>
+
+<h4>2. 側鎖と表面の比較</h4><p>chain Aとresi 10-20を実在する鎖・残基に変更します。局所をsticksで表示してから半透明表面を加えます。表示されない場合は選択原子数を確認します。</p>
+<pre class="lesson-code"><code>select lesson_site, lesson_protein and chain A and resi 10-20
+count_atoms lesson_site
+show sticks, lesson_site
+show surface, lesson_protein and polymer.protein
+set transparency, 0.55, lesson_protein
+zoom lesson_protein</code></pre>
+
+<h4>3. 画像と編集用セッションの保存</h4><p>書き込み可能なディレクトリに移動してレンダリングします。PNGは画像、PSEは編集用オブジェクトと視点を保存します。まず800×600で試すと軽量です。</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_structure.png
+save lesson_structure.pse</code></pre>
+
+<h4>4. 注意点と自己確認</h4><p>見栄えのために金属・補因子・水を削除しないでください。機能的な意味がある場合があります。表面は結合エネルギーではありません。表面を隠してcartoonとsticksを確認し、PSEを開き直してください。</p>
+
+
+<p><a href="https://pymolwiki.org/index.php/Show" target="_blank" rel="noopener">技術資料 ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="plddt">
 <h3>pLDDT：予測構造の信頼度を読む</h3>
 <p>原文はPyMOL・Chimera・ChimeraXでのAlphaFold信頼度の配色を扱います。</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">原文を読む</a></p>
-<details><summary>ガイドを開く</summary><ol><li>値が実験B因子ではなくpLDDTであることを確認します。</li><li>使用ソフトに合うコマンドを選び、凡例を付けます。</li><li>低信頼度領域は慎重に解釈します。高pLDDTは活性の証明ではありません。</li></ol></details>
+<details class="lesson-detail"><summary>実践チュートリアルを開く</summary>
+
+<p>目的：AlphaFold PDBの信頼度を確認し、区間別に配色します。B-factor欄にpLDDTを格納すると確認できた予測PDBのみが対象です。実験構造や任意のmmCIFに適用しないでください。</p>
+
+<h4>1. 出所と値の確認</h4><p>予測モデルのID・出所・版を記録し、以下のパスを変更します。0–100という範囲だけではpLDDTとは断定できません。配布元の説明も確認してください。</p>
+<pre class="lesson-code"><code>load &#34;C:/data/alphafold_model.pdb&#34;, lesson_af
+python
+from pymol import cmd
+values = [a.b for a in cmd.get_model(&#34;lesson_af and name CA&#34;).atom]
+if not values:
+    raise ValueError(&#34;No CA atoms: check the object and file&#34;)
+print(&#34;CA count, min, max:&#34;, len(values), min(values), max(values))
+python end</code></pre>
+
+<h4>2. 信頼度区間の配色</h4><p>重複しない4区間を使います。橙&lt;50、黄50–70、水色70–90、青≥90です。範囲外の値を見分けるため初期色を灰色にします。</p>
+<pre class="lesson-code"><code>hide everything, lesson_af
+show cartoon, lesson_af
+color gray70, lesson_af
+set_color conf_low, [1.0, 0.49, 0.27]
+set_color conf_mid, [1.0, 0.86, 0.08]
+set_color conf_good, [0.40, 0.80, 0.95]
+set_color conf_high, [0.0, 0.33, 0.84]
+color conf_low, lesson_af and b &gt;= 0 and b &lt; 50
+color conf_mid, lesson_af and b &gt;= 50 and b &lt; 70
+color conf_good, lesson_af and b &gt;= 70 and b &lt; 90
+color conf_high, lesson_af and b &gt;= 90 and b &lt;= 100
+orient lesson_af</code></pre>
+
+<h4>3. 保存と記載</h4><p>図には4区間の凡例・モデル版・出所を記載します。この場合のB-factor欄は格納先であり、実験温度因子と記載しないでください。</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_confidence.png
+save lesson_confidence.pse</code></pre>
+
+<h4>4. 解釈の限界とよくある誤り</h4><p>全体が青でも、誤ったフィールドを読んでいる可能性があります。低信頼度は無秩序や予測の不確実性を反映し、機能欠如を意味しません。ドメイン配置にはPAE等を併用し、結合活性には独立した証拠が必要です。</p>
+
+
+<p><a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">技術資料 ↗</a></p>
+</details>
 </article>
 <h2>研究ツール集</h2>
 <div class="tool-filters">
@@ -150,6 +252,35 @@
 <p id="tool-empty" hidden>該当するツールがありません。</p>
 <section id="protein-game" class="content-section">
 <h2>遊び：Protein Fighter</h2>
+
+<div class="protein-arena" data-arena>
+<svg class="arena-scene" viewBox="0 0 800 300" role="img" aria-labelledby="arena-title arena-description">
+<title id="arena-title">二つのタンパク質の対戦アニメーション</title>
+<desc id="arena-description">青緑と赤紫の抽象的なタンパク質が接近・衝突・後退します。実構造や物理計算ではありません。</desc>
+<rect width="800" height="300" fill="#f0f5f4"/>
+<path d="M30 253H770 M90 273H710" stroke="#abbfbc" stroke-width="2"/>
+<text x="35" y="35" fill="#136f78" font-size="18">PROTEIN A</text>
+<text x="650" y="35" fill="#993666" font-size="18">PROTEIN B</text>
+<g class="fighter fighter-a" stroke="#136f78" fill="#76d6c8">
+<path d="M110 130C160 55 230 205 270 100S170 70 140 160S260 200 265 145" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="110" cy="130" r="12" stroke-width="2"/><circle cx="145" cy="100" r="12" stroke-width="2"/><circle cx="180" cy="135" r="12" stroke-width="2"/><circle cx="215" cy="155" r="12" stroke-width="2"/><circle cx="250" cy="130" r="12" stroke-width="2"/><circle cx="270" cy="100" r="12" stroke-width="2"/><circle cx="235" cy="80" r="12" stroke-width="2"/><circle cx="195" cy="95" r="12" stroke-width="2"/><circle cx="160" cy="130" r="12" stroke-width="2"/><circle cx="140" cy="160" r="12" stroke-width="2"/><circle cx="180" cy="190" r="12" stroke-width="2"/><circle cx="225" cy="183" r="12" stroke-width="2"/><circle cx="265" cy="145" r="12" stroke-width="2"/>
+<path d="M165 192L150 240M220 190L240 240M260 145L295 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="fighter fighter-b" stroke="#993666" fill="#ed9ac3">
+<path d="M525 120C565 200 650 55 690 135S560 205 540 145S650 65 670 110" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="525" cy="120" r="12" stroke-width="2"/><circle cx="555" cy="150" r="12" stroke-width="2"/><circle cx="590" cy="135" r="12" stroke-width="2"/><circle cx="625" cy="100" r="12" stroke-width="2"/><circle cx="665" cy="100" r="12" stroke-width="2"/><circle cx="690" cy="135" r="12" stroke-width="2"/><circle cx="675" cy="175" r="12" stroke-width="2"/><circle cx="635" cy="185" r="12" stroke-width="2"/><circle cx="590" cy="180" r="12" stroke-width="2"/><circle cx="550" cy="165" r="12" stroke-width="2"/><circle cx="540" cy="145" r="12" stroke-width="2"/><circle cx="575" cy="110" r="12" stroke-width="2"/><circle cx="620" cy="90" r="12" stroke-width="2"/><circle cx="670" cy="110" r="12" stroke-width="2"/>
+<path d="M575 187L555 240M640 190L660 240M540 145L505 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="arena-impact" stroke="#b47700" stroke-width="5"><path d="M400 90V65M375 100L355 80M425 100L445 80M370 140H342M430 140H458M390 170L380 190M410 170L420 190"/></g>
+</svg>
+<div class="arena-controls">
+<button type="button" data-arena-toggle aria-pressed="false" data-play="再生" data-pause="一時停止">再生</button>
+<button type="button" data-arena-reset>最初から</button>
+</div>
+<p>当サイト独自の娯楽用模式図：接近・衝突・後退を示します。実際のPDB、勝敗判定、結合エネルギー計算は使用しません。</p>
+</div>
+<script defer src="/js/protein-arena.js"></script>
+
 <p>タンパク質対戦ゲームへの外部リンクです。ゲームのルールは実際の分子間相互作用やMDを表しません。</p>
 <a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">ProteinFighter を開く ↗</a>
 </section>

@@ -8,7 +8,7 @@
   <meta name="description" content="Zhang Xin academic website for AI-assisted drug discovery, bioinformatics, peptide design, natural product screening, molecular dynamics, and drug repositioning.">
   <meta name="author" content="Zhangxin Hui">
   <link rel="stylesheet" href="/css/academia.css">
-  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129">
+  <link rel="stylesheet" href="/css/site-refresh.css?v=20261129-lessons">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="section-tutorials">
   <header class="site-header">
@@ -126,19 +126,121 @@
 <h3>Backpropagation: from chain rule to training</h3>
 <p>The source presents chapter-eight exercises on backpropagation and matrix notation.</p>
 <p>DR YOSHITAKA · 2026-07-25 · <a href="https://zenn.dev/yoshitakamo/articles/468b9d1a7f9967" target="_blank" rel="noopener">Japanese original</a></p>
-<details><summary>Read guide here</summary><ol><li>Review partial derivatives, chain rule and matrix shapes.</li><li>Compute gradients for a two-layer network and compare with autodiff.</li><li>For molecular models, audit splits and target leakage; correct gradients do not guarantee reliable predictions.</li></ol></details>
+<details class="lesson-detail"><summary>Open practical tutorial</summary>
+
+<p>Goal: verify a scalar gradient and perform one parameter update. This original exercise is not a molecular activity predictor. Python 3 suffices; the optional autodiff comparison needs PyTorch.</p>
+
+<h4>1. Define input, model and loss</h4><p>Set x=2, target y=3 and weight w=0.5. Prediction is wx and squared loss is (wx−y)². The chain rule gives dL/dw=2(wx−y)x. Keeping this example small makes manual checking possible.</p>
+
+
+<h4>2. Run the reproducible exercise</h4><p>Run the following as gradient_check.py with python gradient_check.py. No GPU, downloads or third-party packages are required.</p>
+<pre class="lesson-code"><code>x, y, w = 2.0, 3.0, 0.5
+lr, eps = 0.1, 1e-6
+
+def loss(weight):
+    return (weight * x - y) ** 2
+
+grad = 2 * (w * x - y) * x
+finite_diff = (loss(w + eps) - loss(w - eps)) / (2 * eps)
+new_w = w - lr * grad
+print(f&#39;gradient={grad:.6f}, finite_diff={finite_diff:.6f}&#39;)
+print(f&#39;weight={new_w:.6f}, loss={loss(new_w):.6f}&#39;)
+assert abs(grad - finite_diff) &lt; 1e-5
+assert loss(new_w) &lt; loss(w)</code></pre>
+
+<h4>3. Check output and autodiff</h4><p>Expected: gradient=-8, updated weight=1.3, loss=0.16 (initial loss=4). With PyTorch installed, the comparison below should also print -8.</p>
+<pre class="lesson-code"><code>import torch
+w = torch.tensor(0.5, requires_grad=True)
+loss = (w * 2.0 - 3.0) ** 2
+loss.backward()
+print(w.grad.item())</code></pre>
+
+<h4>4. Troubleshooting and molecular applications</h4><p>Check the minus sign in the update if loss rises. Too small an eps causes rounding error. Repeated backward calls accumulate gradients; clear them between training steps. Molecular tasks also need independent test data, scaffold or homology-aware splits and leakage checks. Lower training loss is not evidence of efficacy.</p>
+
+
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html" target="_blank" rel="noopener">Technical reference ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="presets">
 <h3>PyMOL structure display presets</h3>
 <p>The article explains the preset menu and display settings using an older PyMOL version.</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2019-06-07 · <a href="https://qiita.com/Ag_smith/items/aae5a6e098f5716e1689" target="_blank" rel="noopener">Japanese original</a></p>
-<details><summary>Read guide here</summary><ol><li>Use a structure copy to compare cartoon, sticks and surface.</li><li>Record ligand, chain and residue selections.</li><li>Save both session and commands; menus may differ between versions.</li></ol></details>
+<details class="lesson-detail"><summary>Open practical tutorial</summary>
+
+<p>Goal: compare backbone, side chains and surface for one protein, then export an image and session. Requires PyMOL and a local PDB file. Run commands inside PyMOL, not PowerShell.</p>
+
+<h4>1. Load and inspect</h4><p>Replace the path with your actual file. The object is named lesson_protein. Inspect atom counts and chain identifiers first; use a fresh session to avoid object-name conflicts.</p>
+<pre class="lesson-code"><code>load &#34;C:/data/protein.pdb&#34;, lesson_protein
+count_atoms lesson_protein
+print(cmd.get_chains(&#34;lesson_protein&#34;))
+hide everything, lesson_protein
+show cartoon, lesson_protein and polymer.protein
+color teal, lesson_protein and polymer.protein
+orient lesson_protein</code></pre>
+
+<h4>2. Compare side chains and surface</h4><p>Replace chain A and residues 10-20 with identifiers present in your structure. Show local sticks and then a translucent surface. If nothing appears, check the selection&#39;s atom count.</p>
+<pre class="lesson-code"><code>select lesson_site, lesson_protein and chain A and resi 10-20
+count_atoms lesson_site
+show sticks, lesson_site
+show surface, lesson_protein and polymer.protein
+set transparency, 0.55, lesson_protein
+zoom lesson_protein</code></pre>
+
+<h4>3. Export image and editable session</h4><p>Switch to a writable directory before rendering. PNG is the image; PSE preserves editable objects and view. Ray tracing may be slow: try 800×600 first.</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_structure.png
+save lesson_structure.pse</code></pre>
+
+<h4>4. Caveats and self-check</h4><p>Do not delete metals, cofactors or waters merely to clean up an image; they can be functional. A surface is not a binding-energy estimate. Exercise: hide the surface, check cartoons/sticks remain, then reopen the PSE. Explicit commands reduce dependence on older preset menus.</p>
+
+
+<p><a href="https://pymolwiki.org/index.php/Show" target="_blank" rel="noopener">Technical reference ↗</a></p>
+</details>
 </article>
 <article class="learning-guide" id="plddt">
 <h3>pLDDT: reading structure confidence</h3>
 <p>The source covers AlphaFold confidence coloring in PyMOL, Chimera and ChimeraX.</p>
 <p>Yoshitaka Moriwaki / Ag_smith · 2022-10-07 · <a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">Japanese original</a></p>
-<details><summary>Read guide here</summary><ol><li>Confirm that the field stores pLDDT, not experimental B factors.</li><li>Choose commands for your software version and include a legend.</li><li>Interpret low-confidence regions cautiously; high pLDDT is not evidence of activity.</li></ol></details>
+<details class="lesson-detail"><summary>Open practical tutorial</summary>
+
+<p>Goal: identify confidence values in an AlphaFold PDB and color discrete bins. Only use a predicted PDB confirmed to store pLDDT in its B-factor column, not an experimental structure or arbitrary mmCIF.</p>
+
+<h4>1. Confirm provenance and values</h4><p>Keep the model ID, source and version when downloading a prediction. Replace the path below. A 0–100 range is only a sanity check, not proof that the field stores pLDDT; verify the provider&#39;s documentation.</p>
+<pre class="lesson-code"><code>load &#34;C:/data/alphafold_model.pdb&#34;, lesson_af
+python
+from pymol import cmd
+values = [a.b for a in cmd.get_model(&#34;lesson_af and name CA&#34;).atom]
+if not values:
+    raise ValueError(&#34;No CA atoms: check the object and file&#34;)
+print(&#34;CA count, min, max:&#34;, len(values), min(values), max(values))
+python end</code></pre>
+
+<h4>2. Color confidence bins</h4><p>Use four non-overlapping bins: orange &lt;50, yellow 50–70, cyan 70–90, blue ≥90. Start with gray so out-of-range values remain recognizable.</p>
+<pre class="lesson-code"><code>hide everything, lesson_af
+show cartoon, lesson_af
+color gray70, lesson_af
+set_color conf_low, [1.0, 0.49, 0.27]
+set_color conf_mid, [1.0, 0.86, 0.08]
+set_color conf_good, [0.40, 0.80, 0.95]
+set_color conf_high, [0.0, 0.33, 0.84]
+color conf_low, lesson_af and b &gt;= 0 and b &lt; 50
+color conf_mid, lesson_af and b &gt;= 50 and b &lt; 70
+color conf_good, lesson_af and b &gt;= 70 and b &lt; 90
+color conf_high, lesson_af and b &gt;= 90 and b &lt;= 100
+orient lesson_af</code></pre>
+
+<h4>3. Save and report</h4><p>Include the four-bin legend, model version and source with the image. The PDB B-factor column is a storage field here, not an experimental temperature factor.</p>
+<pre class="lesson-code"><code>bg_color white
+ray 1600, 1200
+png lesson_confidence.png
+save lesson_confidence.pse</code></pre>
+
+<h4>4. Limits and common errors</h4><p>An all-blue model may indicate the wrong field, not high reliability. Low confidence can reflect disorder or modeling uncertainty, not necessarily lack of function. pLDDT concerns local confidence; inspect PAE for relative domain placement and use independent evidence for binding activity.</p>
+
+
+<p><a href="https://qiita.com/Ag_smith/items/36cba5eb8e260c25a3d7" target="_blank" rel="noopener">Technical reference ↗</a></p>
+</details>
 </article>
 <h2>Research toolbox</h2>
 <div class="tool-filters">
@@ -150,6 +252,35 @@
 <p id="tool-empty" hidden>No matching tools.</p>
 <section id="protein-game" class="content-section">
 <h2>Play: Protein Fighter</h2>
+
+<div class="protein-arena" data-arena>
+<svg class="arena-scene" viewBox="0 0 800 300" role="img" aria-labelledby="arena-title arena-description">
+<title id="arena-title">Two-protein battle animation</title>
+<desc id="arena-description">Teal and magenta abstract protein characters approach, collide and retreat. Not real structures or a physical simulation.</desc>
+<rect width="800" height="300" fill="#f0f5f4"/>
+<path d="M30 253H770 M90 273H710" stroke="#abbfbc" stroke-width="2"/>
+<text x="35" y="35" fill="#136f78" font-size="18">PROTEIN A</text>
+<text x="650" y="35" fill="#993666" font-size="18">PROTEIN B</text>
+<g class="fighter fighter-a" stroke="#136f78" fill="#76d6c8">
+<path d="M110 130C160 55 230 205 270 100S170 70 140 160S260 200 265 145" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="110" cy="130" r="12" stroke-width="2"/><circle cx="145" cy="100" r="12" stroke-width="2"/><circle cx="180" cy="135" r="12" stroke-width="2"/><circle cx="215" cy="155" r="12" stroke-width="2"/><circle cx="250" cy="130" r="12" stroke-width="2"/><circle cx="270" cy="100" r="12" stroke-width="2"/><circle cx="235" cy="80" r="12" stroke-width="2"/><circle cx="195" cy="95" r="12" stroke-width="2"/><circle cx="160" cy="130" r="12" stroke-width="2"/><circle cx="140" cy="160" r="12" stroke-width="2"/><circle cx="180" cy="190" r="12" stroke-width="2"/><circle cx="225" cy="183" r="12" stroke-width="2"/><circle cx="265" cy="145" r="12" stroke-width="2"/>
+<path d="M165 192L150 240M220 190L240 240M260 145L295 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="fighter fighter-b" stroke="#993666" fill="#ed9ac3">
+<path d="M525 120C565 200 650 55 690 135S560 205 540 145S650 65 670 110" fill="none" stroke-width="16" stroke-linecap="round"/>
+<circle cx="525" cy="120" r="12" stroke-width="2"/><circle cx="555" cy="150" r="12" stroke-width="2"/><circle cx="590" cy="135" r="12" stroke-width="2"/><circle cx="625" cy="100" r="12" stroke-width="2"/><circle cx="665" cy="100" r="12" stroke-width="2"/><circle cx="690" cy="135" r="12" stroke-width="2"/><circle cx="675" cy="175" r="12" stroke-width="2"/><circle cx="635" cy="185" r="12" stroke-width="2"/><circle cx="590" cy="180" r="12" stroke-width="2"/><circle cx="550" cy="165" r="12" stroke-width="2"/><circle cx="540" cy="145" r="12" stroke-width="2"/><circle cx="575" cy="110" r="12" stroke-width="2"/><circle cx="620" cy="90" r="12" stroke-width="2"/><circle cx="670" cy="110" r="12" stroke-width="2"/>
+<path d="M575 187L555 240M640 190L660 240M540 145L505 125" fill="none" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="arena-impact" stroke="#b47700" stroke-width="5"><path d="M400 90V65M375 100L355 80M425 100L445 80M370 140H342M430 140H458M390 170L380 190M410 170L420 190"/></g>
+</svg>
+<div class="arena-controls">
+<button type="button" data-arena-toggle aria-pressed="false" data-play="Play animation" data-pause="Pause animation">Play animation</button>
+<button type="button" data-arena-reset>Replay</button>
+</div>
+<p>Original entertainment schematic: approach, collision and retreat. No real PDB structures, winners or binding energies are calculated.</p>
+</div>
+<script defer src="/js/protein-arena.js"></script>
+
 <p>External protein battle game. Game mechanics do not represent physical protein interactions or molecular dynamics.</p>
 <a class="archive-link" href="https://proteinfighter.solab.org/" target="_blank" rel="noopener">Open ProteinFighter ↗</a>
 </section>
